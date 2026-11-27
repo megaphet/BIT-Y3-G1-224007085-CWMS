@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/../config/queries.php';
 $service = $service ?? ['name' => 'Unknown Service', 'price' => 0, 'duration_minutes' => 0];
 ?>
 <div class="service-card">

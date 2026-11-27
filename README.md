@@ -28,4 +28,12 @@
 - Prices are displayed in Rwandan francs (RWF).
 - Passwords use PHP's password hashing API. Forms use CSRF tokens, database access uses native prepared statements with multi-statements disabled, output is escaped, and dashboards enforce the user's stored role.
 
+## Application structure
+
+- `src/Controllers` handles each page's request flow and coordinates model calls.
+- `src/Models` owns database queries and persistence, with `Database` managing the shared PDO connection.
+- `src/Views` contains page templates and shared presentation partials.
+- `src/Support` provides the autoloading bootstrap, route dispatch, rendering, and shared authentication/session helpers.
+- Existing public `.php` URLs remain available as thin adapters to the MVC router.
+
 For production, serve the site over HTTPS and set `DB_PASS` and other environment settings outside the source tree.
