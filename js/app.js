@@ -75,20 +75,21 @@ if (toastRegion) {
     });
 }
 
-const sideNavs = document.querySelectorAll('[data-side-nav]');
-if (sideNavs.length > 0) {
+const sideNav = document.querySelector('#side-navigation');
+const sideNavToggle = document.querySelector('[data-side-nav-toggle]');
+if (sideNav && sideNavToggle) {
     const compactLayout = window.matchMedia('(max-width: 900px)');
-    const updateSideNav = (sideNav) => {
-        sideNav.open = !compactLayout.matches;
-        document.documentElement.classList.toggle('side-nav-collapsed', !sideNav.open);
+    const updateSideNav = (isCollapsed) => {
+        document.documentElement.classList.toggle('side-nav-collapsed', isCollapsed);
+        sideNavToggle.setAttribute('aria-expanded', String(!isCollapsed));
+        sideNavToggle.setAttribute('aria-label', isCollapsed ? 'Show navigation' : 'Hide navigation');
+        sideNavToggle.querySelector('span').textContent = isCollapsed ? '>' : '<';
     };
-    sideNavs.forEach((sideNav) => {
-        sideNav.addEventListener('toggle', () => {
-            document.documentElement.classList.toggle('side-nav-collapsed', !sideNav.open);
-        });
-        updateSideNav(sideNav);
+    sideNavToggle.addEventListener('click', () => {
+        updateSideNav(!document.documentElement.classList.contains('side-nav-collapsed'));
     });
-    compactLayout.addEventListener('change', () => sideNavs.forEach(updateSideNav));
+    updateSideNav(compactLayout.matches);
+    compactLayout.addEventListener('change', () => updateSideNav(compactLayout.matches));
 }
 
 document.addEventListener('submit', (event) => {
@@ -249,6 +250,135 @@ document.querySelectorAll('form[data-live-search]').forEach((form) => {
     });
 });
 
+document.querySelectorAll('form[data-service-search]').forEach((form) => {
+    const searchInput = form.querySelector('input[type="search"]');
+    const sortInput = form.querySelector('select[name="sort"]');
+    const results = document.getElementById(form.dataset.resultsId);
+    const status = document.getElementById(form.dataset.statusId);
+    let debounceTimer;
+    let activeRequest;
+
+    if (!searchInput || !sortInput || !results || !status || !form.dataset.apiUrl) {
+        console.error('Service search is not fully configured.');
+        return;
+    }
+
+    const renderServices = (services) => {
+        results.replaceChildren();
+        if (services.length === 0) {
+            const emptyMessage = document.createElement('p');
+            emptyMessage.textContent = 'No services match that search. Please check back soon.';
+            results.append(emptyMessage);
+            status.textContent = 'No matching services found.';
+            return;
+        }
+
+        const cards = document.createDocumentFragment();
+        services.forEach((service) => {
+            const card = document.createElement('article');
+            card.className = 'service-card';
+
+            const heading = document.createElement('h3');
+            heading.textContent = service.name;
+            card.append(heading);
+
+            const price = document.createElement('p');
+            price.textContent = `Price: RWF${new Intl.NumberFormat(undefined, {
+                maximumFractionDigits: 0
+            }).format(Number(service.price))}`;
+            card.append(price);
+
+            const duration = document.createElement('p');
+            duration.textContent = `Duration: ${service.durationMinutes} minutes`;
+            card.append(duration);
+
+            const bookingLink = document.createElement('a');
+            bookingLink.className = 'button';
+            bookingLink.href = service.bookingUrl;
+            bookingLink.textContent = 'Book Now';
+            card.append(bookingLink);
+
+            cards.append(card);
+        });
+        results.append(cards);
+        status.textContent = `${services.length} service${services.length === 1 ? '' : 's'} found.`;
+    };
+
+    const updateResults = async () => {
+        const query = searchInput.value.trim();
+        if (query !== '' && query.length < searchInput.minLength) {
+            return;
+        }
+
+        const apiUrl = new URL(form.dataset.apiUrl, window.location.href);
+        apiUrl.searchParams.set('q', query);
+        apiUrl.searchParams.set('sort', sortInput.value);
+        if (activeRequest) {
+            activeRequest.abort();
+        }
+        activeRequest = new AbortController();
+        const request = activeRequest;
+
+        try {
+            const response = await fetch(apiUrl, {
+                headers: { Accept: 'application/json' },
+                signal: request.signal
+            });
+            const payload = await response.json();
+            if (!response.ok) {
+                throw new Error(payload.error || `Service search returned HTTP ${response.status}`);
+            }
+            if (!payload || !Array.isArray(payload.services)) {
+                throw new Error('Service search returned an invalid response.');
+            }
+
+            renderServices(payload.services);
+            const pageUrl = new URL(window.location.href);
+            if (query === '') {
+                pageUrl.searchParams.delete('q');
+            } else {
+                pageUrl.searchParams.set('q', query);
+            }
+            pageUrl.searchParams.set('sort', sortInput.value);
+            window.history.replaceState(null, '', pageUrl);
+        } catch (error) {
+            if (error.name === 'AbortError') {
+                return;
+            }
+            console.error('Service search failed; loading server-rendered results.', error);
+            status.textContent = 'Live search is unavailable. Loading matching services instead.';
+            const fallbackUrl = new URL(form.action || window.location.href, window.location.href);
+            if (query === '') {
+                fallbackUrl.searchParams.delete('q');
+            } else {
+                fallbackUrl.searchParams.set('q', query);
+            }
+            fallbackUrl.searchParams.set('sort', sortInput.value);
+            window.location.assign(fallbackUrl);
+        } finally {
+            if (activeRequest === request) {
+                activeRequest = null;
+            }
+        }
+    };
+
+    form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        window.clearTimeout(debounceTimer);
+        updateResults();
+    });
+
+    searchInput.addEventListener('input', () => {
+        window.clearTimeout(debounceTimer);
+        debounceTimer = window.setTimeout(updateResults, 250);
+    });
+
+    sortInput.addEventListener('change', () => {
+        window.clearTimeout(debounceTimer);
+        updateResults();
+    });
+});
+
 const initializeModal = (modal, openButton, closeButtonSelector, focusContent) => {
     const closeButton = modal.querySelector(closeButtonSelector);
     if (!closeButton) {
@@ -362,7 +492,6 @@ const authModal = document.querySelector('#auth-modal');
 if (authModal) {
     const loginForm = authModal.querySelector('.login-form');
     const registerForm = authModal.querySelector('.register-form');
-    const openButton = document.querySelector('[data-open-auth]');
 
     const focusActiveForm = () => {
         const activeForm = loginForm.hidden ? registerForm : loginForm;
@@ -377,7 +506,18 @@ if (authModal) {
         focusActiveForm();
     };
 
-    initializeModal(authModal, openButton, '[data-close-auth]', focusActiveForm);
+    const openAuthModal = initializeModal(authModal, null, '[data-close-auth]', focusActiveForm);
+    document.addEventListener('click', (event) => {
+        const openButton = event.target.closest('[data-open-auth]');
+        if (openButton) {
+            event.preventDefault();
+            const bookingServiceField = loginForm.querySelector('[name="booking_service_id"]');
+            if (bookingServiceField && openButton.dataset.bookingServiceId) {
+                bookingServiceField.value = openButton.dataset.bookingServiceId;
+            }
+            openAuthModal();
+        }
+    });
     authModal.querySelectorAll('[data-show-auth]').forEach((button) => {
         button.addEventListener('click', () => setActiveForm(button.dataset.showAuth));
     });

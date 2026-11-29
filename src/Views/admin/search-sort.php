@@ -1,5 +1,5 @@
 <?php $sortPromptOptions = $searchSortConfig['sort_prompt_options'] ?? []; ?>
-<form method="get" action="" class="admin-search-sort" data-live-search>
+<form method="get" action="" class="admin-search-sort search-sort-form" data-live-search>
     <div class="search-sort-field">
         <label for="<?php echo e($searchSortConfig['search_id']); ?>"><?php echo e($searchSortConfig['search_label']); ?></label>
         <input
@@ -7,7 +7,7 @@
             type="search"
             name="search"
             value="<?php echo e($search); ?>"
-            minlength="3"
+            minlength="1"
             maxlength="254"
             autocomplete="off"
         >
@@ -47,5 +47,5 @@
         <input type="hidden" name="filter_by" value="<?php echo e($filterBy); ?>">
         <input type="hidden" name="filter_value" value="<?php echo e($filterValue); ?>">
     <?php endif; ?>
-    <button class="button" type="submit">Reset Filters</button>
+    <a class="button" href="?">Reset filters</a>
 </form>

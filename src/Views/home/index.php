@@ -8,7 +8,7 @@
             <?php if (isset($_SESSION['user_id'])): ?>
                 <a class="button" href="<?php echo e(dashboard_url()); ?>">Open your dashboard</a>
             <?php else: ?>
-                <button class="hero-button button modal-button" type="button" data-open-auth>Open Workspace</button>
+                <button class="hero-button button modal-button" type="button" data-open-auth>Get Started</button>
             <?php endif; ?>
         </div>
     </div>
@@ -34,6 +34,7 @@
             <form class="auth-form login-form" method="post" action="<?php echo e(app_base_path()); ?>auth/login.php" <?php echo $authForm === 'login' ? '' : 'hidden'; ?>>
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                 <input type="hidden" name="source" value="home-modal">
+                <input type="hidden" name="booking_service_id" value="<?php echo e($bookingServiceId ?? ''); ?>">
                 <label for="modal-username">Username or email</label>
                 <input id="modal-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="254" required>
                 <label for="modal-password">Password</label>
@@ -68,12 +69,41 @@
         <span class="hero-eyebrow">Our services</span>
         <h2>Find the right wash for your vehicle</h2>
     </div>
-    <?php if (!$services): ?>
-        <p>No services are currently available. Please check back soon.</p>
-    <?php else: ?>
-        <?php foreach ($services as $service): ?>
-            <?php include APP_ROOT . '/src/Views/components/service-card.php'; ?>
-        <?php endforeach; ?>
+    <div class="service-search-form panel">
+        <form class="customer-search-sort search-sort-form" method="get" action=""
+            data-service-search data-api-url="<?php echo e(app_base_path()); ?>api/services.php"
+            data-results-id="service-search-results" data-status-id="service-search-status">
+            <div class="search-sort-field">
+                <label for="service-search">Search services</label>
+                <input id="service-search" name="q" type="search" value="<?php echo e($serviceSearch); ?>"
+                    minlength="1" maxlength="100" autocomplete="off">
+            </div>
+            <div class="search-sort-field">
+                <label for="service-sort">Sort services</label>
+                <select id="service-sort" name="sort">
+                    <option value="price_asc" <?php echo $serviceSort === 'price_asc' ? 'selected' : ''; ?>>Price: Low to high</option>
+                    <option value="price_desc" <?php echo $serviceSort === 'price_desc' ? 'selected' : ''; ?>>Price: High to low</option>
+                    <option value="duration_asc" <?php echo $serviceSort === 'duration_asc' ? 'selected' : ''; ?>>Duration: Shortest first</option>
+                    <option value="duration_desc" <?php echo $serviceSort === 'duration_desc' ? 'selected' : ''; ?>>Duration: Longest first</option>
+                    <option value="maturity_asc" <?php echo $serviceSort === 'maturity_asc' ? 'selected' : ''; ?>>When added: Oldest first</option>
+                    <option value="maturity_desc" <?php echo $serviceSort === 'maturity_desc' ? 'selected' : ''; ?>>When added: Newest first</option>
+                </select>
+            </div>
+            <a class="button" href="?">Reset filters</a>
+        </form>
+    </div>
+    <?php if ($serviceSearchError !== ''): ?>
+        <p class="notice notice-error service-search-error" role="alert"><?php echo e($serviceSearchError); ?></p>
     <?php endif; ?>
+    <p class="service-search-status" id="service-search-status" role="status" aria-live="polite"></p>
+    <div class="service-search-results" id="service-search-results" data-service-results>
+        <?php if (!$services): ?>
+            <p>No services match that search. Please check back soon.</p>
+        <?php else: ?>
+            <?php foreach ($services as $service): ?>
+                <?php include APP_ROOT . '/src/Views/components/service-card.php'; ?>
+            <?php endforeach; ?>
+        <?php endif; ?>
+    </div>
 </section>
 <?php require APP_ROOT . '/includes/footer.php'; ?>

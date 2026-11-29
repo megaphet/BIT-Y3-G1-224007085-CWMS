@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard customer-page">
-    <?php require APP_ROOT . '/src/Views/customer/sidebar.php'; ?>
+    <?php require APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Customer workspace</span><h1>My bookings</h1></div>
         <button class="button" type="button" aria-controls="add-booking-modal" aria-haspopup="dialog"
@@ -50,11 +50,13 @@
             <?php endif; ?>
         </div>
     </section>
-    <section class="panel panel-table"><form class="customer-search-sort" method="get" action="" data-live-search data-live-target="customer-bookings-results">
+    <section class="panel panel-table">
+        <form class="customer-search-sort search-sort-form" method="get" action="" data-live-search
+            data-live-target="customer-bookings-results">
             <div class="search-sort-field">
                 <label for="customer-booking-search">Search plate or service</label>
                 <input id="customer-booking-search" type="search" name="search"
-                    value="<?php echo e($search); ?>" minlength="3" maxlength="254" autocomplete="off">
+                    value="<?php echo e($search); ?>" minlength="1" maxlength="254" autocomplete="off">
             </div>
             <div class="search-sort-field">
                 <label for="customer-booking-status">Sort by status</label>
@@ -70,20 +72,16 @@
                 </select>
             </div>
             <div class="search-sort-field">
-                <label for="customer-booking-sort">Sort by schedule</label>
+                <label for="customer-booking-sort">Sort by</label>
                 <select id="customer-booking-sort" name="sort">
-                    <option value="schedule_desc" <?php echo $sort === 'schedule_desc' ? 'selected' : ''; ?>>Latest first</option>
-                    <option value="schedule_asc" <?php echo $sort === 'schedule_asc' ? 'selected' : ''; ?>>Earliest first</option>
+                    <option value="schedule_desc" <?php echo $sort === 'schedule_desc' ? 'selected' : ''; ?>>Latest schedule first</option>
+                    <option value="schedule_asc" <?php echo $sort === 'schedule_asc' ? 'selected' : ''; ?>>Earliest schedule first</option>
+                    <option value="amount_asc" <?php echo $sort === 'amount_asc' ? 'selected' : ''; ?>>Amount: low to high</option>
+                    <option value="amount_desc" <?php echo $sort === 'amount_desc' ? 'selected' : ''; ?>>Amount: high to low</option>
+                    <option value="status" <?php echo $sort === 'status' ? 'selected' : ''; ?>>Status</option>
                 </select>
             </div>
-            <div class="search-sort-field">
-                <label for="customer-booking-sort">Sort by fees</label>
-                <select id="customer-booking-sort" name="sort">
-                    <option value="amount_asc" <?php echo $sort === 'amount_asc' ? 'selected' : ''; ?>>low to high</option>
-                    <option value="amount_desc" <?php echo $sort === 'amount_desc' ? 'selected' : ''; ?>>high to low</option>
-                </select>
-            </div>
-            <button class="button" type="submit">Reset Filters</button>
+            <a class="button" href="?">Reset filters</a>
         </form>
     </section>
     <section class="panel table-panel" id="bookings">

@@ -91,8 +91,8 @@ final class ServicesController extends Controller
         if ($requestedFilterBy !== '') {
             if (!isset($promptLabels[$requestedFilterBy]) || $requestedFilterBy !== $sort) {
                 $filterPromptError = 'Choose a matching service sort option.';
-            } elseif (!valid_text_length($filterValue, 3, 254)) {
-                $filterPromptError = 'Enter at least 3 characters to filter services.';
+            } elseif (!valid_text_length($filterValue, 1, 254)) {
+                $filterPromptError = 'Enter at least 1 character to filter services.';
             } else {
                 $filterBy = $requestedFilterBy;
             }

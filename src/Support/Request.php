@@ -10,7 +10,7 @@ final class Request
     public static function searchTerm(
         array $source,
         string $key = 'search',
-        int $minimum = 3,
+        int $minimum = 1,
         int $maximum = 254
     ): string {
         $value = trim(\input_string($source, $key) ?? '');

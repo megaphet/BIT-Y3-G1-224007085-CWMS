@@ -28,13 +28,12 @@ final class VehiclesController extends Controller
         $vehicleType = '';
         $error = '';
         $showVehicleModal = false;
+        $editVehicleId = null;
+        $showUpdateVehicleModal = false;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             verify_csrf();
             $action = input_string($_POST, 'action') ?? '';
-            if ($action !== 'add_vehicle') {
-                http_response_code(400);
-                $error = 'Unknown action.';
-            } else {
+            if ($action === 'add_vehicle') {
                 $showVehicleModal = true;
                 $plate = strtoupper(trim(input_string($_POST, 'plate_no') ?? ''));
                 $owner = trim(input_string($_POST, 'owner_name') ?? '');
@@ -63,11 +62,67 @@ final class VehiclesController extends Controller
                         }
                     }
                 }
+            } elseif ($action === 'update_vehicle') {
+                $vehicleId = Request::positiveInt($_POST, 'vehicle_id');
+                $editVehicleId = $vehicleId === false ? null : $vehicleId;
+                $showUpdateVehicleModal = $editVehicleId !== null;
+                $plate = strtoupper(trim(input_string($_POST, 'plate_no') ?? ''));
+                $owner = trim(input_string($_POST, 'owner_name') ?? '');
+                $phone = trim(input_string($_POST, 'phone') ?? '');
+                $vehicleType = trim(input_string($_POST, 'type') ?? '');
+                if (
+                    $vehicleId === false ||
+                    !$vehicleModel->customerVehicle($vehicleId, $userId) ||
+                    !valid_text_length($plate, 3, 20) || !valid_text_length($owner, 3, 100) ||
+                    !preg_match('/\A(?=(?:[^0-9]*[0-9]){3})[0-9+().\s-]{3,20}\z/u', $phone) ||
+                    !\in_array($vehicleType, $vehicleTypes, true)
+                ) {
+                    http_response_code(422);
+                    $error = 'Enter a valid plate, owner name, phone number, and vehicle type.';
+                } else {
+                    try {
+                        $vehicleModel->updateForCustomer($vehicleId, $userId, $plate, $owner, $phone, $vehicleType);
+                        set_flash('Vehicle details updated.');
+                        redirect(app_base_path() . 'customer/vehicles.php');
+                    } catch (PDOException $exception) {
+                        error_log('Customer vehicle update failed: ' . $exception->getMessage());
+                        $sqlState = isset($exception->errorInfo[0]) ? (string) $exception->errorInfo[0] : '';
+                        if ($sqlState === '23000') {
+                            http_response_code(409);
+                            $error = 'A vehicle with that plate number is already registered.';
+                        } else {
+                            http_response_code(500);
+                            $error = 'We could not update that vehicle. Please try again later.';
+                        }
+                    }
+                }
+            } elseif ($action === 'delete_vehicle') {
+                $vehicleId = Request::positiveInt($_POST, 'vehicle_id');
+                if ($vehicleId === false || !$vehicleModel->customerVehicle($vehicleId, $userId)) {
+                    http_response_code(404);
+                    $error = 'That vehicle was not found.';
+                } elseif ($vehicleModel->hasBookings($vehicleId)) {
+                    http_response_code(409);
+                    $error = 'This vehicle cannot be deleted because it has bookings.';
+                } else {
+                    try {
+                        $vehicleModel->deleteForCustomer($vehicleId, $userId);
+                        set_flash('Vehicle deleted.');
+                        redirect(app_base_path() . 'customer/vehicles.php');
+                    } catch (PDOException $exception) {
+                        error_log('Customer vehicle deletion failed: ' . $exception->getMessage());
+                        http_response_code(500);
+                        $error = 'We could not delete that vehicle. Please try again later.';
+                    }
+                }
+            } else {
+                http_response_code(400);
+                $error = 'Unknown action.';
             }
         }
 
         $sortOptions = ['newest', 'plate', 'type'];
-        $type = Request::searchTerm($_GET, 'type', 3, 50);
+        $type = Request::searchTerm($_GET, 'type', 1, 50);
         $search = Request::searchTerm($_GET);
         $sort = Request::choice($_GET, 'sort', $sortOptions, 'newest');
         $promptLabels = [
@@ -81,8 +136,8 @@ final class VehiclesController extends Controller
         if ($requestedFilterBy !== '') {
             if (!isset($promptLabels[$requestedFilterBy]) || $requestedFilterBy !== $sort) {
                 $filterPromptError = 'Choose a matching vehicle sort option.';
-            } elseif (!valid_text_length($filterValue, 3, 254)) {
-                $filterPromptError = 'Enter at least 3 characters to filter vehicles.';
+            } elseif (!valid_text_length($filterValue, 1, 254)) {
+                $filterPromptError = 'Enter at least 1 character to filter vehicles.';
             } else {
                 $filterBy = $requestedFilterBy;
             }

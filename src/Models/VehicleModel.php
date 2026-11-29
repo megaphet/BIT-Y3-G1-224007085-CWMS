@@ -58,6 +58,70 @@ final class VehicleModel
         ]);
     }
 
+    public function customerVehicle(int $vehicleId, int $userId): array|false
+    {
+        $statement = Database::connection()->prepare(
+            'SELECT vehicle_id, plate_no, owner_name, phone, type
+             FROM vehicles
+             WHERE vehicle_id = :vehicle_id AND user_id = :user_id'
+        );
+        $statement->execute([
+            'vehicle_id' => $vehicleId,
+            'user_id' => $userId,
+        ]);
+
+        return $statement->fetch();
+    }
+
+    public function updateForCustomer(
+        int $vehicleId,
+        int $userId,
+        string $plate,
+        string $owner,
+        string $phone,
+        string $type
+    ): int {
+        $statement = Database::connection()->prepare(
+            'UPDATE vehicles
+             SET plate_no = :plate, owner_name = :owner, phone = :phone, type = :type
+             WHERE vehicle_id = :vehicle_id AND user_id = :user_id'
+        );
+        $statement->execute([
+            'plate' => $plate,
+            'owner' => $owner,
+            'phone' => $phone,
+            'type' => $type,
+            'vehicle_id' => $vehicleId,
+            'user_id' => $userId,
+        ]);
+
+        return $statement->rowCount();
+    }
+
+    public function hasBookings(int $vehicleId): bool
+    {
+        $statement = Database::connection()->prepare(
+            'SELECT COUNT(*) FROM bookings WHERE vehicle_id = :vehicle_id'
+        );
+        $statement->execute(['vehicle_id' => $vehicleId]);
+
+        return (int) $statement->fetchColumn() > 0;
+    }
+
+    public function deleteForCustomer(int $vehicleId, int $userId): int
+    {
+        $statement = Database::connection()->prepare(
+            'DELETE FROM vehicles
+             WHERE vehicle_id = :vehicle_id AND user_id = :user_id'
+        );
+        $statement->execute([
+            'vehicle_id' => $vehicleId,
+            'user_id' => $userId,
+        ]);
+
+        return $statement->rowCount();
+    }
+
     public function forCustomer(
         int $userId,
         string $type,

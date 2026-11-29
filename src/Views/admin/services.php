@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard admin-page">
-    <?php require_once APP_ROOT . '/src/Views/admin/stats-grid.php'; ?>
+    <?php require_once APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Admin workspace</span>
             <h1>Manage services</h1>
@@ -70,7 +70,7 @@
                     </label>
                     <input id="service-name-filter-value" name="filter_value" type="search"
                         data-modal-field="filterValue" value="<?php echo e($filterValue); ?>"
-                        placeholder="Enter a service name" minlength="3" maxlength="254" required>
+                        placeholder="Enter a service name" minlength="1" maxlength="254" required>
                     <button class="button" type="submit">Apply filter</button>
                 </form>
             </div>

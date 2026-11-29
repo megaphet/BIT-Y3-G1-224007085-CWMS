@@ -5,6 +5,7 @@ namespace App\Controllers\Auth;
 
 use App\Models\UserModel;
 use App\Support\Controller;
+use App\Support\Request;
 
 final class LoginController extends Controller
 {
@@ -18,8 +19,10 @@ final class LoginController extends Controller
 
         $error = '';
         $username = '';
+        $bookingServiceId = false;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             verify_csrf();
+            $bookingServiceId = Request::positiveInt($_POST, 'booking_service_id');
             $username = trim(input_string($_POST, 'username') ?? '');
             $password = input_string($_POST, 'password') ?? '';
 
@@ -42,6 +45,9 @@ final class LoginController extends Controller
                             password_hash($password, PASSWORD_DEFAULT)
                         );
                     }
+                    if ($user['role'] === 'customer' && $bookingServiceId !== false) {
+                        redirect(app_base_path() . 'customer/bookings.php?service_id=' . $bookingServiceId);
+                    }
                     redirect(dashboard_url());
                 }
                 $error = 'Invalid username/email or password.';
@@ -50,7 +56,8 @@ final class LoginController extends Controller
 
         if ($error !== '' && input_string($_POST, 'source') === 'home-modal') {
             set_flash($error, 'error');
-            redirect(app_base_path() . '?auth=login#auth-modal');
+            $serviceQuery = $bookingServiceId !== false ? '&service_id=' . $bookingServiceId : '';
+            redirect(app_base_path() . '?auth=login' . $serviceQuery . '#auth-modal');
         }
 
         $flash = take_flash();

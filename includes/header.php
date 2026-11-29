@@ -4,7 +4,8 @@ $title = $title ?? 'Car Wash Management System';
 $basePath = app_base_path();
 $isAdminPage = strpos(str_replace('\\', '/', (string) ($_SERVER['PHP_SELF'] ?? '')), '/admin/') !== false;
 $isCustomerPage = strpos(str_replace('\\', '/', (string) ($_SERVER['PHP_SELF'] ?? '')), '/customer/') !== false;
-$bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout' : '');
+$isHomePage = basename(str_replace('\\', '/', (string) ($_SERVER['PHP_SELF'] ?? ''))) === 'index.php';
+$bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout' : ($isHomePage ? 'home-layout' : ''));
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -13,6 +14,9 @@ $bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo e($title); ?></title>
     <link rel="stylesheet" href="<?php echo e($basePath); ?>css/styles.css">
+    <?php if ($isAdminPage || $isCustomerPage): ?>
+        <link rel="stylesheet" href="<?php echo e($basePath); ?>css/modern-side-nav.css">
+    <?php endif; ?>
 </head>
 <body<?php echo $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : ''; ?>>
     <header>
@@ -32,10 +36,15 @@ $bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout
                         </form>
                     </li>
                 <?php else: ?>
-                    <li><a href="<?php echo e($basePath); ?>auth/login.php">Sign in</a></li>
-                    <li><a href="<?php echo e($basePath); ?>auth/register.php">Create account</a></li>
+                    <li><a href="<?php echo e($basePath); ?>?auth=login#auth-modal" data-open-auth>Account</a></li>
                 <?php endif; ?>
             </ul>
         </nav>
     </header>
+    <?php if ($isAdminPage || $isCustomerPage): ?>
+        <button class="side-nav-toggle" type="button" aria-label="Collapse navigation"
+            aria-controls="side-navigation" aria-expanded="true" data-side-nav-toggle>
+            <span aria-hidden="true">&lt;</span>
+        </button>
+    <?php endif; ?>
     <div class="main">

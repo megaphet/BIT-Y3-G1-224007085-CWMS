@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard customer-page">
-    <?php require APP_ROOT . '/src/Views/customer/sidebar.php'; ?>
+    <?php require APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Customer workspace</span><h1>Hello, <?php echo e($_SESSION['username']); ?></h1></div>
         <p>Manage your vehicles and wash appointments.</p>

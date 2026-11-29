@@ -10,6 +10,7 @@ final class Router
         'auth/login' => \App\Controllers\Auth\LoginController::class,
         'auth/register' => \App\Controllers\Auth\RegisterController::class,
         'auth/logout' => \App\Controllers\Auth\LogoutController::class,
+        'api/services' => \App\Controllers\Api\ServicesController::class,
         'admin/dashboard' => \App\Controllers\Admin\DashboardController::class,
         'admin/bookings' => \App\Controllers\Admin\BookingsController::class,
         'admin/customers' => \App\Controllers\Admin\CustomersController::class,

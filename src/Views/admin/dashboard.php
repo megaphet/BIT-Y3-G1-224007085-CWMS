@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard admin-page">
-    <?php require_once APP_ROOT . '/src/Views/admin/stats-grid.php'; ?>
+    <?php require_once APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Admin workspace</span>
             <h1>Welcome, <?php echo e($_SESSION['username']); ?></h1>

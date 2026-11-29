@@ -32,8 +32,8 @@ final class VehiclesController extends Controller
         if ($requestedFilterBy !== '') {
             if (!isset($promptLabels[$requestedFilterBy]) || $requestedFilterBy !== $sort) {
                 $filterPromptError = 'Choose a matching vehicle sort option.';
-            } elseif (!valid_text_length($filterValue, 3, 254)) {
-                $filterPromptError = 'Enter at least 3 characters to filter vehicles.';
+            } elseif (!valid_text_length($filterValue, 1, 254)) {
+                $filterPromptError = 'Enter at least 1 character to filter vehicles.';
             } else {
                 $filterBy = $requestedFilterBy;
             }
@@ -44,6 +44,32 @@ final class VehiclesController extends Controller
         $showFilterPrompt = $requestedFilterBy !== '' && isset($promptLabels[$sort]) && $filterBy === '';
         $promptFilterBy = $showFilterPrompt ? $sort : $filterBy;
         $vehicles = $vehicleModel->forAdmin($search, $sort, $filterBy, $filterValue);
+        $searchSortConfig = [
+            'search_id' => 'vehicle-search',
+            'search_label' => 'Search plate, owner, type, or customer',
+            'sort_id' => 'vehicle-sort',
+            'sort_options' => [
+                'newest' => 'Recently added',
+                'customer' => 'Customer',
+                'type' => 'Vehicle type',
+                'plate' => 'Plate number',
+            ],
+            'sort_prompt_target' => 'vehicle-filter-prompt-trigger',
+            'sort_prompt_options' => [
+                'customer' => [
+                    'label' => 'Customer name',
+                    'placeholder' => 'Enter a customer name',
+                ],
+                'type' => [
+                    'label' => 'Vehicle type',
+                    'placeholder' => 'Enter a vehicle type',
+                ],
+                'plate' => [
+                    'label' => 'Plate number',
+                    'placeholder' => 'Enter a plate number',
+                ],
+            ],
+        ];
         $clearFilterUrl = '?' . http_build_query(['search' => $search, 'sort' => 'newest']);
         $title = 'View vehicles';
 

@@ -1,37 +1,14 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard admin-page">
-    <?php require_once APP_ROOT . '/src/Views/admin/stats-grid.php'; ?>
+    <?php require_once APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Admin workspace</span><h1>Registered vehicles</h1></div>
         <a class="button" href="<?php echo e(app_base_path()); ?>admin/dashboard.php">Back to dashboard</a>
     </div>
     <section class="panel table-panel">
-        <form method="get" action="" class="admin-search-sort" data-live-search>
-            <div class="search-sort-field">
-                <label for="vehicle-search">Search plate, owner, type, or customer</label>
-                <input id="vehicle-search" type="search" name="search" value="<?php echo e($search); ?>"
-                    minlength="3" maxlength="254" autocomplete="off">
-            </div>
-            <div class="search-sort-field">
-                <label for="vehicle-sort">Sort by</label>
-                <select id="vehicle-sort" name="sort" data-sort-prompt-target="vehicle-filter-prompt-trigger"
-                    data-current-sort="<?php echo e($sort); ?>">
-                    <option value="newest" <?php echo $sort === 'newest' ? 'selected' : ''; ?>>Recently added</option>
-                    <option value="customer" data-prompt-label="Customer name"
-                        data-prompt-placeholder="Enter a customer name"
-                        <?php echo $sort === 'customer' ? 'selected' : ''; ?>>Customer</option>
-                    <option value="type" data-prompt-label="Vehicle type"
-                        data-prompt-placeholder="Enter a vehicle type"
-                        <?php echo $sort === 'type' ? 'selected' : ''; ?>>Vehicle type</option>
-                    <option value="plate" data-prompt-label="Plate number"
-                        data-prompt-placeholder="Enter a plate number"
-                        <?php echo $sort === 'plate' ? 'selected' : ''; ?>>Plate number</option>
-                </select>
-            </div>
-            <input type="hidden" name="filter_by" value="<?php echo e($filterBy); ?>">
-            <input type="hidden" name="filter_value" value="<?php echo e($filterValue); ?>">
-            <button class="button" type="submit">Update results</button>
-        </form></section><section class="panel table-panel">
+        <?php require APP_ROOT . '/src/Views/admin/search-sort.php'; ?>
+    </section>
+    <section class="panel table-panel">
         <button type="button" id="vehicle-filter-prompt-trigger" hidden
             data-open-modal="vehicle-filter-prompt-modal"
             data-filter-by="<?php echo e($filterBy); ?>"
@@ -60,7 +37,7 @@
                     </label>
                     <input id="vehicle-filter-value" name="filter_value" type="search"
                         data-modal-field="filterValue" value="<?php echo e($filterValue); ?>"
-                        placeholder="Enter a value" minlength="3" maxlength="254" required>
+                        placeholder="Enter a value" minlength="1" maxlength="254" required>
                     <button class="button" type="submit">Apply filter</button>
                 </form>
             </div>

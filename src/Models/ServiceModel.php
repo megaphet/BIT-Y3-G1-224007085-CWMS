@@ -7,9 +7,32 @@ final class ServiceModel
 {
     public function allForPublicPage(): array
     {
-        return Database::connection()
-            ->query('SELECT service_id, name, price, duration_minutes FROM services ORDER BY price, name')
-            ->fetchAll();
+        return $this->searchPublic('');
+    }
+
+    public function searchPublic(string $search, string $sort = 'price_asc'): array
+    {
+        $sql = 'SELECT service_id, name, price, duration_minutes FROM services';
+        $parameters = [];
+        $sortOptions = [
+            'price_asc' => 'price ASC, name ASC',
+            'price_desc' => 'price DESC, name ASC',
+            'maturity_asc' => 'service_id ASC',
+            'maturity_desc' => 'service_id DESC',
+        ];
+        if (!isset($sortOptions[$sort])) {
+            $sort = 'price_asc';
+        }
+        if ($search !== '') {
+            $sql .= ' WHERE name LIKE :search';
+            $parameters['search'] = '%' . $search . '%';
+        }
+        $sql .= ' ORDER BY ' . $sortOptions[$sort];
+
+        $statement = Database::connection()->prepare($sql);
+        $statement->execute($parameters);
+
+        return $statement->fetchAll();
     }
 
     public function create(string $name, string $price, int $duration): void
