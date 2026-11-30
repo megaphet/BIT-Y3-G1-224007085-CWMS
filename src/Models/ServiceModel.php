@@ -17,6 +17,8 @@ final class ServiceModel
         $sortOptions = [
             'price_asc' => 'price ASC, name ASC',
             'price_desc' => 'price DESC, name ASC',
+            'duration_asc' => 'duration_minutes ASC, name ASC',
+            'duration_desc' => 'duration_minutes DESC, name ASC',
             'maturity_asc' => 'service_id ASC',
             'maturity_desc' => 'service_id DESC',
         ];

@@ -27,7 +27,7 @@ final class HomeController extends Controller
         $serviceSort = Request::choice(
             $_GET,
             'sort',
-            ['price_asc', 'price_desc', 'maturity_asc', 'maturity_desc'],
+            ['price_asc', 'price_desc', 'duration_asc', 'duration_desc', 'maturity_asc', 'maturity_desc'],
             'price_asc'
         );
         $services = $serviceSearchError === ''
