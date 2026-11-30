@@ -541,6 +541,11 @@ input {
     top: 0;
 }
 
+.admin-layout > .main,
+.customer-layout > .main {
+    padding-top: var(--header-height);
+}
+
 .admin-layout > .site-footer,
 .customer-layout > .site-footer {
     width: calc(100% - var(--side-nav-offset));
@@ -1329,7 +1334,6 @@ section.hero {
     background: #edf1f2;
 }
 
-.admin-layout > header,
 .admin-layout > .site-footer {
     position: relative;
     z-index: 2;
