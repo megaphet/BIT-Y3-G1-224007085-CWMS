@@ -27,7 +27,6 @@
         <div class="auth-modal-content">
             <button class="modal-close" type="button" aria-label="Close sign-in dialog" data-close-auth>&times;</button>
             <p class="hero-eyebrow">Car Wash Management System</p>
-            <h2 id="auth-modal-title">Your account</h2>
             <?php if ($authForm === 'login' && $authFlash): ?>
                 <p class="notice notice-<?php echo e($authFlash['type']); ?>" role="status"><?php echo e($authFlash['message']); ?></p>
             <?php endif; ?>
