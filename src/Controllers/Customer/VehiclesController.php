@@ -121,39 +121,11 @@ final class VehiclesController extends Controller
             }
         }
 
-        $sortOptions = ['newest', 'plate', 'type'];
+        $sortOptions = ['newest', 'earliest', 'most_serviced', 'least_serviced'];
         $type = Request::searchTerm($_GET, 'type', 1, 50);
         $search = Request::searchTerm($_GET);
         $sort = Request::choice($_GET, 'sort', $sortOptions, 'newest');
-        $promptLabels = [
-            'plate' => 'Plate number',
-            'type' => 'Vehicle type',
-        ];
-        $requestedFilterBy = input_string($_GET, 'filter_by') ?? '';
-        $filterValue = trim(input_string($_GET, 'filter_value') ?? '');
-        $filterBy = '';
-        $filterPromptError = '';
-        if ($requestedFilterBy !== '') {
-            if (!isset($promptLabels[$requestedFilterBy]) || $requestedFilterBy !== $sort) {
-                $filterPromptError = 'Choose a matching vehicle sort option.';
-            } elseif (!valid_text_length($filterValue, 1, 254)) {
-                $filterPromptError = 'Enter at least 1 character to filter vehicles.';
-            } else {
-                $filterBy = $requestedFilterBy;
-            }
-        }
-        if ($filterPromptError !== '') {
-            $filterValue = '';
-        }
-        $showFilterPrompt = $requestedFilterBy !== '' && isset($promptLabels[$sort]) && $filterBy === '';
-        $promptFilterBy = $showFilterPrompt ? $sort : $filterBy;
-
-        $vehicles = $vehicleModel->forCustomer($userId, $type, $search, $sort, $filterBy, $filterValue);
-        $clearSortFilterUrl = '?' . http_build_query([
-            'type' => $type,
-            'search' => $search,
-            'sort' => 'newest',
-        ]);
+        $vehicles = $vehicleModel->forCustomer($userId, $type, $search, $sort);
         $flash = take_flash();
 
         $title = 'My vehicles';

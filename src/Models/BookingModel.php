@@ -90,7 +90,6 @@ final class BookingModel
         $sortOptions = [
             'schedule_asc' => 'b.booking_time ASC',
             'schedule_desc' => 'b.booking_time DESC',
-            'status' => 'b.status ASC, b.booking_time DESC',
         ];
         if (!isset($sortOptions[$sort])) {
             $sort = 'schedule_desc';
@@ -248,7 +247,6 @@ final class BookingModel
             'schedule_asc' => 'b.booking_time ASC',
             'amount_asc' => 'b.amount ASC, b.booking_time DESC',
             'amount_desc' => 'b.amount DESC, b.booking_time DESC',
-            'status' => 'b.status ASC, b.booking_time DESC',
         ];
         if (!isset($sortOptions[$sort])) {
             $sort = 'schedule_desc';

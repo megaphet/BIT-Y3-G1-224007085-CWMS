@@ -102,7 +102,7 @@ final class BookingsController extends Controller
                                 $sortAfterUpdate = Request::choice(
                                     $_POST,
                                     'sort',
-                                    ['schedule_desc', 'schedule_asc', 'amount_asc', 'amount_desc', 'status'],
+                                    ['schedule_desc', 'schedule_asc', 'amount_asc', 'amount_desc'],
                                     'schedule_desc'
                                 );
                                 $query = http_build_query([
@@ -133,7 +133,7 @@ final class BookingsController extends Controller
                             $sortAfterCancel = Request::choice(
                                 $_POST,
                                 'sort',
-                                ['schedule_desc', 'schedule_asc', 'amount_asc', 'amount_desc', 'status'],
+                                ['schedule_desc', 'schedule_asc', 'amount_asc', 'amount_desc'],
                                 'schedule_desc'
                             );
                             $query = http_build_query([
@@ -156,7 +156,7 @@ final class BookingsController extends Controller
             }
         }
 
-        $sortOptions = ['schedule_desc', 'schedule_asc', 'amount_asc', 'amount_desc', 'status'];
+        $sortOptions = ['schedule_desc', 'schedule_asc', 'amount_asc', 'amount_desc'];
         $status = Request::choice($_GET, 'status', $allowedStatuses, '');
         $search = Request::searchTerm($_GET);
         $sort = Request::choice($_GET, 'sort', $sortOptions, 'schedule_desc');

@@ -25,7 +25,9 @@
         </div>
     <?php endforeach; ?>
     <div class="search-sort-field">
-        <label for="<?php echo e($searchSortConfig['sort_id']); ?>">Sort by</label>
+        <label for="<?php echo e($searchSortConfig['sort_id']); ?>">
+            <?php echo e($searchSortConfig['sort_label'] ?? 'Sort by'); ?>
+        </label>
         <select id="<?php echo e($searchSortConfig['sort_id']); ?>" name="sort"
             <?php if ($sortPromptOptions): ?>
                 data-sort-prompt-target="<?php echo e($searchSortConfig['sort_prompt_target']); ?>"

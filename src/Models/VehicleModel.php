@@ -126,38 +126,39 @@ final class VehicleModel
         int $userId,
         string $type,
         string $search,
-        string $sort,
-        string $filterBy,
-        string $filterValue
+        string $sort
     ): array {
         $sortOptions = [
-            'newest' => 'vehicle_id DESC',
-            'plate' => 'plate_no ASC',
-            'type' => 'type ASC, plate_no ASC',
+            'newest' => 'v.vehicle_id DESC',
+            'earliest' => 'v.vehicle_id ASC',
+            'most_serviced' => 'service_count DESC, v.vehicle_id DESC',
+            'least_serviced' => 'service_count ASC, v.vehicle_id DESC',
         ];
-        $filterColumns = ['plate' => 'plate_no', 'type' => 'type'];
         if (!isset($sortOptions[$sort])) {
             $sort = 'newest';
         }
 
-        $sql = 'SELECT vehicle_id, plate_no, owner_name, phone, type
-                FROM vehicles
-                WHERE user_id = :user_id';
+        $sql = 'SELECT v.vehicle_id, v.plate_no, v.owner_name, v.phone, v.type,
+                       COALESCE(service_counts.service_count, 0) AS service_count
+                FROM vehicles AS v
+                LEFT JOIN (
+                    SELECT vehicle_id, COUNT(*) AS service_count
+                    FROM bookings
+                    WHERE status = \'completed\'
+                    GROUP BY vehicle_id
+                ) AS service_counts ON service_counts.vehicle_id = v.vehicle_id
+                WHERE v.user_id = :user_id';
         $parameters = ['user_id' => $userId];
         if ($type !== '') {
-            $sql .= ' AND type = :vehicle_type';
+            $sql .= ' AND v.type = :vehicle_type';
             $parameters['vehicle_type'] = $type;
         }
         if ($search !== '') {
-            $sql .= ' AND (plate_no LIKE :plate_search OR owner_name LIKE :owner_search OR type LIKE :type_search)';
+            $sql .= ' AND (v.plate_no LIKE :plate_search OR v.owner_name LIKE :owner_search OR v.type LIKE :type_search)';
             $like = '%' . $search . '%';
             $parameters['plate_search'] = $like;
             $parameters['owner_search'] = $like;
             $parameters['type_search'] = $like;
-        }
-        if ($filterBy !== '' && isset($filterColumns[$filterBy])) {
-            $sql .= ' AND ' . $filterColumns[$filterBy] . ' LIKE :sort_filter';
-            $parameters['sort_filter'] = '%' . $filterValue . '%';
         }
         $sql .= ' ORDER BY ' . $sortOptions[$sort];
         $statement = Database::connection()->prepare($sql);
@@ -166,18 +167,11 @@ final class VehicleModel
         return $statement->fetchAll();
     }
 
-    public function forAdmin(string $search, string $sort, string $filterBy, string $filterValue): array
+    public function forAdmin(string $search, string $sort): array
     {
         $sortOptions = [
             'newest' => 'v.vehicle_id DESC',
-            'plate' => 'v.plate_no ASC',
-            'customer' => 'u.username ASC, v.plate_no ASC',
-            'type' => 'v.type ASC, v.plate_no ASC',
-        ];
-        $filterColumns = [
-            'customer' => 'u.username',
-            'type' => 'v.type',
-            'plate' => 'v.plate_no',
+            'earliest' => 'v.vehicle_id ASC',
         ];
         if (!isset($sortOptions[$sort])) {
             $sort = 'newest';
@@ -204,10 +198,6 @@ final class VehicleModel
                 'username_search' => $like,
                 'email_search' => $like,
             ];
-        }
-        if ($filterBy !== '' && isset($filterColumns[$filterBy]) && $filterValue !== '') {
-            $sql .= ' AND ' . $filterColumns[$filterBy] . ' LIKE :sort_filter';
-            $parameters['sort_filter'] = '%' . $filterValue . '%';
         }
         $sql .= ' ORDER BY ' . $sortOptions[$sort];
         $statement = Database::connection()->prepare($sql);

@@ -84,27 +84,31 @@ final class ServiceModel
         return $statement->rowCount();
     }
 
-    public function forAdmin(string $search, string $sort, string $filterValue): array
+    public function forAdmin(string $search, string $sort): array
     {
         $sortOptions = [
-            'name' => 'name ASC',
-            'price_asc' => 'price ASC, name ASC',
-            'price_desc' => 'price DESC, name ASC',
+            'maturity_desc' => 's.service_id DESC',
+            'maturity_asc' => 's.service_id ASC',
+            'price_desc' => 's.price DESC, s.name ASC',
+            'price_asc' => 's.price ASC, s.name ASC',
+            'requests_desc' => 'request_count DESC, s.service_id DESC',
+            'requests_asc' => 'request_count ASC, s.service_id DESC',
         ];
         if (!isset($sortOptions[$sort])) {
-            $sort = 'name';
+            $sort = 'maturity_desc';
         }
 
-        $sql = 'SELECT service_id, name, price, duration_minutes FROM services WHERE 1 = 1';
+        $sql = 'SELECT s.service_id, s.name, s.price, s.duration_minutes,
+                       COUNT(b.booking_id) AS request_count
+                FROM services AS s
+                LEFT JOIN bookings AS b ON b.service_id = s.service_id
+                WHERE 1 = 1';
         $parameters = [];
         if ($search !== '') {
-            $sql .= ' AND name LIKE :search';
+            $sql .= ' AND s.name LIKE :search';
             $parameters['search'] = '%' . $search . '%';
         }
-        if ($filterValue !== '') {
-            $sql .= ' AND name LIKE :sort_filter';
-            $parameters['sort_filter'] = '%' . $filterValue . '%';
-        }
+        $sql .= ' GROUP BY s.service_id, s.name, s.price, s.duration_minutes';
         $sql .= ' ORDER BY ' . $sortOptions[$sort];
 
         $statement = Database::connection()->prepare($sql);

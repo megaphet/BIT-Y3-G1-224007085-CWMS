@@ -80,47 +80,30 @@ final class ServicesController extends Controller
             }
         }
 
-        $sortOptions = ['name', 'price_asc', 'price_desc'];
+        $sortOptions = [
+            'maturity_desc',
+            'maturity_asc',
+            'price_desc',
+            'price_asc',
+            'requests_desc',
+            'requests_asc',
+        ];
         $search = Request::searchTerm($_GET);
-        $sort = Request::choice($_GET, 'sort', $sortOptions, 'name');
-        $promptLabels = ['name' => 'Service name'];
-        $requestedFilterBy = input_string($_GET, 'filter_by') ?? '';
-        $filterValue = trim(input_string($_GET, 'filter_value') ?? '');
-        $filterBy = '';
-        $filterPromptError = '';
-        if ($requestedFilterBy !== '') {
-            if (!isset($promptLabels[$requestedFilterBy]) || $requestedFilterBy !== $sort) {
-                $filterPromptError = 'Choose a matching service sort option.';
-            } elseif (!valid_text_length($filterValue, 1, 254)) {
-                $filterPromptError = 'Enter at least 1 character to filter services.';
-            } else {
-                $filterBy = $requestedFilterBy;
-            }
-        }
-        if ($filterPromptError !== '') {
-            $filterValue = '';
-        }
-        $showFilterPrompt = $requestedFilterBy !== '' && isset($promptLabels[$sort]) && $filterBy === '';
-        $promptFilterBy = $showFilterPrompt ? $sort : $filterBy;
-        $services = $serviceModel->forAdmin($search, $sort, $filterBy === '' ? '' : $filterValue);
+        $sort = Request::choice($_GET, 'sort', $sortOptions, 'maturity_desc');
+        $services = $serviceModel->forAdmin($search, $sort);
         $searchSortConfig = [
             'search_id' => 'service-search',
             'search_label' => 'Search by name',
             'sort_id' => 'service-sort',
             'sort_options' => [
-                'name' => 'Name',
-                'price_asc' => 'Price: low to high',
-                'price_desc' => 'Price: high to low',
-            ],
-            'sort_prompt_target' => 'service-name-filter-trigger',
-            'sort_prompt_options' => [
-                'name' => [
-                    'label' => 'Service name',
-                    'placeholder' => 'Enter a service name',
-                ],
+                'maturity_desc' => 'When added: Latest first',
+                'maturity_asc' => 'When added: Earliest first',
+                'price_desc' => 'Price: Highest first',
+                'price_asc' => 'Price: Lowest first',
+                'requests_desc' => 'Request count: Highest first',
+                'requests_asc' => 'Request count: Lowest first',
             ],
         ];
-        $clearSortFilterUrl = '?' . http_build_query(['search' => $search, 'sort' => 'name']);
         $flash = take_flash();
         $title = 'Manage services';
 

@@ -181,7 +181,7 @@ document.querySelectorAll('form[data-live-search]').forEach((form) => {
                 : documentFromResponse.querySelector('[data-live-results]');
             const currentResults = targetId
                 ? document.getElementById(targetId)
-                : form.parentElement.querySelector('[data-live-results]');
+                : document.querySelector('[data-live-results]');
             if (!incomingResults || !currentResults) {
                 throw new Error('Live search results container was not found.');
             }

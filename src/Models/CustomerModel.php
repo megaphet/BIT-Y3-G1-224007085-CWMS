@@ -8,12 +8,15 @@ final class CustomerModel
     public function forAdmin(string $search, string $sort): array
     {
         $sortOptions = [
-            'created' => 'u.created_at DESC, u.user_id DESC',
-            'bookings' => 'booking_count DESC, u.created_at DESC',
-            'revenue' => 'completed_revenue DESC, u.created_at DESC',
+            'created_desc' => 'u.created_at DESC, u.user_id DESC',
+            'created_asc' => 'u.created_at ASC, u.user_id ASC',
+            'bookings_desc' => 'booking_count DESC, u.created_at DESC',
+            'bookings_asc' => 'booking_count ASC, u.created_at DESC',
+            'revenue_desc' => 'completed_revenue DESC, u.created_at DESC',
+            'revenue_asc' => 'completed_revenue ASC, u.created_at DESC',
         ];
         if (!isset($sortOptions[$sort])) {
-            $sort = 'created';
+            $sort = 'created_desc';
         }
 
         $sql = 'SELECT u.user_id, u.username, u.email, u.created_at,

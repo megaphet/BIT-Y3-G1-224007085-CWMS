@@ -39,85 +39,70 @@
     </section>
     <section class="panel table-panel">
         <h2>Services</h2>
-        <button type="button" id="service-name-filter-trigger" hidden
-            data-open-modal="service-name-filter-modal"
-            data-filter-by="<?php echo e($filterBy); ?>"
-            data-filter-value="<?php echo e($filterValue); ?>"
-            data-search="<?php echo e($search); ?>"
-            data-sort="<?php echo e($sort); ?>">Open service filter</button>
-        <?php if ($filterPromptError !== '' && !$showFilterPrompt): ?>
-            <p class="notice notice-error" role="alert"><?php echo e($filterPromptError); ?></p>
-        <?php endif; ?>
-        <section class="auth-modal<?php echo $showFilterPrompt ? ' visible' : ''; ?>"
-            id="service-name-filter-modal" role="dialog" aria-modal="true"
-            aria-labelledby="service-name-filter-title"
-            aria-hidden="<?php echo $showFilterPrompt ? 'false' : 'true'; ?>" tabindex="-1">
-            <div class="auth-modal-content">
-                <button class="modal-close" type="button" aria-label="Close service filter dialog"
-                    data-close-modal>&times;</button>
-                <p class="hero-eyebrow">Admin workspace</p>
-                <h2 id="service-name-filter-title">Filter services</h2>
-                <?php if ($filterPromptError !== ''): ?>
-                    <p class="notice notice-error" role="alert"><?php echo e($filterPromptError); ?></p>
-                <?php endif; ?>
-                <form method="get" action="">
-                    <input type="hidden" name="search" data-modal-field="search" value="<?php echo e($search); ?>">
-                    <input type="hidden" name="sort" data-modal-field="sort" value="<?php echo e($sort); ?>">
-                    <input type="hidden" name="filter_by" data-modal-field="filterBy"
-                        value="<?php echo e($promptFilterBy); ?>">
-                    <label for="service-name-filter-value" data-sort-prompt-label>
-                        <?php echo e($promptLabels[$sort] ?? 'Filter value'); ?>
-                    </label>
-                    <input id="service-name-filter-value" name="filter_value" type="search"
-                        data-modal-field="filterValue" value="<?php echo e($filterValue); ?>"
-                        placeholder="Enter a service name" minlength="1" maxlength="254" required>
-                    <button class="button" type="submit">Apply filter</button>
-                </form>
-            </div>
-        </section>
         <div class="live-search-results" data-live-results aria-live="polite">
-            <?php if ($filterBy !== ''): ?>
-                <p>
-                    Filtered by <?php echo e($promptLabels[$filterBy]); ?>:
-                    &quot;<?php echo e($filterValue); ?>&quot;.
-                    <a href="<?php echo e($clearSortFilterUrl); ?>">Clear sort filter</a>
-                </p>
-            <?php endif; ?>
             <?php if (!$services): ?>
                 <p>No services match this search.</p><?php else: ?>
-                <div class="service-list">
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr><th>Service</th><th>Price</th><th>Duration</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody>
                     <?php foreach ($services as $service): ?>
-                        <div class="service-row">
-                            <form method="post" action="">
-                                <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
-                                <input type="hidden" name="action" value="update_service">
-                                <input type="hidden" name="service_id" value="<?php echo e($service['service_id']); ?>">
-                                <label for="service-name-<?php echo e($service['service_id']); ?>">Service name</label>
-                                <input id="service-name-<?php echo e($service['service_id']); ?>" name="name" type="text"
-                                    minlength="3" maxlength="100" value="<?php echo e($service['name']); ?>" required>
-                                <label for="service-price-<?php echo e($service['service_id']); ?>">Price (RWF)</label>
-                                <input id="service-price-<?php echo e($service['service_id']); ?>" name="price" type="number"
-                                    min="0" max="99999999.99" step="0.01" value="<?php echo e($service['price']); ?>" required>
-                                <label for="service-duration-<?php echo e($service['service_id']); ?>">Duration
-                                    (minutes)</label>
-                                <input id="service-duration-<?php echo e($service['service_id']); ?>" name="duration_minutes"
-                                    type="number" min="1" max="1440" value="<?php echo e($service['duration_minutes']); ?>"
-                                    required>
-                                <button class="button" type="submit">Save changes</button>
-                            </form>
-                            <p>RWF<?php echo e(number_format((float) $service['price'], 0)); ?> ·
-                                <?php echo e($service['duration_minutes']); ?> min</p>
-                            <form method="post" action=""
-                                data-confirm="Delete this service? Services with bookings cannot be deleted.">
-                                <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
-                                <input type="hidden" name="action" value="delete_service">
-                                <input type="hidden" name="service_id" value="<?php echo e($service['service_id']); ?>">
-                                <button class="button button-danger" type="submit">Delete</button>
-                            </form>
-                        </div>
+                        <tr>
+                            <td><?php echo e($service['name']); ?></td>
+                            <td>RWF<?php echo e(number_format((float) $service['price'], 0)); ?></td>
+                            <td><?php echo e($service['duration_minutes']); ?> min</td>
+                            <td>
+                                <div class="booking-actions">
+                                    <button class="button" type="button" aria-controls="update-service-modal"
+                                        aria-haspopup="dialog" data-open-modal="update-service-modal"
+                                        data-service-id="<?php echo e($service['service_id']); ?>"
+                                        data-service-name="<?php echo e($service['name']); ?>"
+                                        data-service-price="<?php echo e($service['price']); ?>"
+                                        data-service-duration="<?php echo e($service['duration_minutes']); ?>">
+                                        Update
+                                    </button>
+                                    <form class="inline-form" method="post" action=""
+                                        data-confirm="Delete this service? Services with bookings cannot be deleted.">
+                                        <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+                                        <input type="hidden" name="action" value="delete_service">
+                                        <input type="hidden" name="service_id"
+                                            value="<?php echo e($service['service_id']); ?>">
+                                        <button class="button button-danger" type="submit">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
                     <?php endforeach; ?>
+                        </tbody>
+                    </table>
                 </div>
             <?php endif; ?>
+        </div>
+    </section>
+    <section class="auth-modal" id="update-service-modal" role="dialog" aria-modal="true"
+        aria-labelledby="update-service-modal-title" aria-hidden="true" tabindex="-1">
+        <div class="auth-modal-content">
+            <button class="modal-close" type="button" aria-label="Close update service dialog"
+                data-close-modal>&times;</button>
+            <p class="hero-eyebrow">Admin workspace</p>
+            <h2 id="update-service-modal-title">Update service</h2>
+            <form method="post" action="">
+                <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
+                <input type="hidden" name="action" value="update_service">
+                <input type="hidden" name="service_id" data-modal-field="serviceId">
+                <label for="update-service-name">Service name</label>
+                <input id="update-service-name" name="name" type="text" minlength="3" maxlength="100"
+                    data-modal-field="serviceName" required>
+                <label for="update-service-price">Price (RWF)</label>
+                <input id="update-service-price" name="price" type="number" min="0" max="99999999.99"
+                    step="0.01" data-modal-field="servicePrice" required>
+                <label for="update-service-duration">Duration (minutes)</label>
+                <input id="update-service-duration" name="duration_minutes" type="number" min="1" max="1440"
+                    step="1" data-modal-field="serviceDuration" required>
+                <button class="button" type="submit">Save changes</button>
+            </form>
         </div>
     </section>
 </main>

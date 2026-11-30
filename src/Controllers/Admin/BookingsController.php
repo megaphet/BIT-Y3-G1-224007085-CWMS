@@ -63,7 +63,7 @@ final class BookingsController extends Controller
                             $returnSort = Request::choice(
                                 $_POST,
                                 'sort',
-                                ['schedule_asc', 'schedule_desc', 'status'],
+                                ['schedule_asc', 'schedule_desc'],
                                 'schedule_desc'
                             );
                             $returnUrl = app_base_path() . 'admin/bookings.php?' . http_build_query([
@@ -143,7 +143,7 @@ final class BookingsController extends Controller
         foreach ($allowedStatuses as $bookingStatus) {
             $statusOptions[$bookingStatus] = ucfirst($bookingStatus) . ' (' . $statusCounts[$bookingStatus] . ')';
         }
-        $sortOptions = ['schedule_asc', 'schedule_desc', 'status'];
+        $sortOptions = ['schedule_asc', 'schedule_desc'];
         $search = Request::searchTerm($_GET);
         $sort = Request::choice($_GET, 'sort', $sortOptions, 'schedule_desc');
         $bookings = $bookingModel->forAdmin($status, $search, $sort);
@@ -154,7 +154,6 @@ final class BookingsController extends Controller
             'sort_options' => [
                 'schedule_desc' => 'Newest schedule first',
                 'schedule_asc' => 'Earliest schedule first',
-                'status' => 'Status',
             ],
             'filters' => [[
                 'id' => 'booking-status',

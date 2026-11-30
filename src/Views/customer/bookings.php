@@ -78,7 +78,6 @@
                     <option value="schedule_asc" <?php echo $sort === 'schedule_asc' ? 'selected' : ''; ?>>Earliest schedule first</option>
                     <option value="amount_asc" <?php echo $sort === 'amount_asc' ? 'selected' : ''; ?>>Amount: low to high</option>
                     <option value="amount_desc" <?php echo $sort === 'amount_desc' ? 'selected' : ''; ?>>Amount: high to low</option>
-                    <option value="status" <?php echo $sort === 'status' ? 'selected' : ''; ?>>Status</option>
                 </select>
             </div>
             <button class="button" type="button" data-reset-filters>Reset filters</button>

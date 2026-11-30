@@ -8,9 +8,6 @@
     </div>
     <?php if ($flash): ?><p class="notice notice-<?php echo e($flash['type']); ?>" role="status"><?php echo e($flash['message']); ?></p><?php endif; ?>
     <?php if ($error !== ''): ?><p class="notice notice-error" role="alert"><?php echo e($error); ?></p><?php endif; ?>
-    <?php if ($filterPromptError !== '' && !$showFilterPrompt): ?>
-        <p class="notice notice-error" role="alert"><?php echo e($filterPromptError); ?></p>
-    <?php endif; ?>
     <section>
     </section>
     <section class="auth-modal<?php echo $showVehicleModal ? ' visible' : ''; ?>" id="add-vehicle-modal"
@@ -100,75 +97,24 @@
             </div>
             <div class="search-sort-field">
                 <label for="customer-vehicle-sort">Sort by</label>
-                <select id="customer-vehicle-sort" name="sort"
-                    data-sort-prompt-target="customer-vehicle-filter-trigger"
-                    data-current-sort="<?php echo e($sort); ?>"
-                    data-sort-prompt-preset-name="type">
-                    <option value="newest" <?php echo $sort === 'newest' ? 'selected' : ''; ?>>Recently added</option>
-                    <option value="plate" data-prompt-label="Plate number"
-                        data-prompt-placeholder="Enter a plate number"
-                        <?php echo $sort === 'plate' ? 'selected' : ''; ?>>Plate number</option>
-                    <option value="type" data-prompt-label="Vehicle type"
-                        data-prompt-placeholder="Enter a vehicle type"
-                        <?php echo $sort === 'type' ? 'selected' : ''; ?>>Vehicle type</option>
+                <select id="customer-vehicle-sort" name="sort">
+                    <option value="newest" <?php echo $sort === 'newest' ? 'selected' : ''; ?>>When added: Latest first</option>
+                    <option value="earliest" <?php echo $sort === 'earliest' ? 'selected' : ''; ?>>When added: Earliest first</option>
+                    <option value="most_serviced" <?php echo $sort === 'most_serviced' ? 'selected' : ''; ?>>Service count: Most serviced</option>
+                    <option value="least_serviced" <?php echo $sort === 'least_serviced' ? 'selected' : ''; ?>>Service count: Least serviced</option>
                 </select>
             </div>
             <?php if ($type !== ''): ?><input type="hidden" name="type" value="<?php echo e($type); ?>"><?php endif; ?>
-            <input type="hidden" name="filter_by" value="<?php echo e($filterBy); ?>">
-            <input type="hidden" name="filter_value" value="<?php echo e($filterValue); ?>">
             <button class="button" type="button" data-reset-filters>Reset filters</button>
         </form>
     </section>
     <section class="panel table-panel">
         <h2 id="vehicles">Registered vehicles</h2>
-
-        <button type="button" id="customer-vehicle-filter-trigger" hidden
-            data-open-modal="customer-vehicle-filter-modal"
-            data-filter-by="<?php echo e($filterBy); ?>"
-            data-filter-value="<?php echo e($filterValue); ?>"
-            data-search="<?php echo e($search); ?>"
-            data-sort="<?php echo e($sort); ?>">Open vehicle filter</button>
-        <section class="auth-modal<?php echo $showFilterPrompt ? ' visible' : ''; ?>"
-            id="customer-vehicle-filter-modal" role="dialog" aria-modal="true"
-            aria-labelledby="customer-vehicle-filter-title"
-            aria-hidden="<?php echo $showFilterPrompt ? 'false' : 'true'; ?>" tabindex="-1">
-            <div class="auth-modal-content">
-                <button class="modal-close" type="button" aria-label="Close vehicle filter dialog"
-                    data-close-modal>&times;</button>
-                <p class="hero-eyebrow">Customer workspace</p>
-                <h2 id="customer-vehicle-filter-title">Filter vehicles</h2>
-                <?php if ($filterPromptError !== ''): ?>
-                    <p class="notice notice-error" role="alert"><?php echo e($filterPromptError); ?></p>
-                <?php endif; ?>
-                <form method="get" action="">
-                    <input type="hidden" name="type" data-modal-field="type"
-                        value="<?php echo e($promptFilterBy === 'type' ? '' : $type); ?>">
-                    <input type="hidden" name="search" data-modal-field="search" value="<?php echo e($search); ?>">
-                    <input type="hidden" name="sort" data-modal-field="sort" value="<?php echo e($sort); ?>">
-                    <input type="hidden" name="filter_by" data-modal-field="filterBy"
-                        value="<?php echo e($promptFilterBy); ?>">
-                    <label for="customer-vehicle-filter-value" data-sort-prompt-label>
-                        <?php echo e($promptLabels[$sort] ?? 'Filter value'); ?>
-                    </label>
-                    <input id="customer-vehicle-filter-value" name="filter_value" type="search"
-                        data-modal-field="filterValue" value="<?php echo e($filterValue); ?>"
-                        placeholder="Enter a value" minlength="1" maxlength="254" required>
-                    <button class="button" type="submit">Apply filter</button>
-                </form>
-            </div>
-        </section>
         <div class="live-search-results" id="customer-vehicles-results" data-live-results aria-live="polite">
-            <?php if ($filterBy !== ''): ?>
-                <p>
-                    Filtered by <?php echo e($promptLabels[$filterBy]); ?>:
-                    &quot;<?php echo e($filterValue); ?>&quot;.
-                    <a href="<?php echo e($clearSortFilterUrl); ?>">Clear sort filter</a>
-                </p>
-            <?php endif; ?>
             <?php if (!$vehicles): ?>
-                <p><?php echo $search === '' && $type === '' && $filterBy === ''
+                <p><?php echo $search === '' && $type === ''
                     ? 'No vehicles yet. Add one from your dashboard.'
-                    : 'No vehicles match these filters.'; ?></p>
+                    : 'No vehicles match your search.'; ?></p>
             <?php else: ?>
                 <div class="table-wrap">
                     <table>

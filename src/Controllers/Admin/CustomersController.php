@@ -88,18 +88,28 @@ final class CustomersController extends Controller
             }
         }
 
-        $allowedSorts = ['created', 'bookings', 'revenue'];
+        $allowedSorts = [
+            'created_desc',
+            'created_asc',
+            'bookings_desc',
+            'bookings_asc',
+            'revenue_desc',
+            'revenue_asc',
+        ];
         $search = Request::searchTerm($_GET);
-        $sort = Request::choice($_GET, 'sort', $allowedSorts, 'created');
+        $sort = Request::choice($_GET, 'sort', $allowedSorts, 'created_desc');
         $customers = (new CustomerModel())->forAdmin($search, $sort);
         $searchSortConfig = [
             'search_id' => 'customer-search',
             'search_label' => 'Search username or email',
             'sort_id' => 'customer-sort',
             'sort_options' => [
-                'created' => 'Recently joined',
-                'bookings' => 'Most bookings',
-                'revenue' => 'Completed revenue',
+                'created_desc' => 'Joining date: Latest first',
+                'created_asc' => 'Joining date: Earliest first',
+                'bookings_desc' => 'Booking count: Highest first',
+                'bookings_asc' => 'Booking count: Lowest first',
+                'revenue_desc' => 'Revenue: Highest first',
+                'revenue_asc' => 'Revenue: Lowest first',
             ],
         ];
         $flash = take_flash();
