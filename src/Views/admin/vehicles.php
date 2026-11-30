@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard admin-page">
-    <?php require_once APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
+    <?php require_once APP_ROOT . '/src/Views/components/side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Admin workspace</span><h1>Registered vehicles</h1></div>
         <a class="button" href="<?php echo e(app_base_path()); ?>admin/dashboard.php">Back to dashboard</a>

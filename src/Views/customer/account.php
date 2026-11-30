@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard customer-page">
-    <?php require APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
+    <?php require APP_ROOT . '/src/Views/components/side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Customer workspace</span><h1>My account</h1></div>
         <p>Update your profile and password.</p>

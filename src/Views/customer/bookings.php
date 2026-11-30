@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard customer-page">
-    <?php require APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
+    <?php require APP_ROOT . '/src/Views/components/side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Customer workspace</span><h1>My bookings</h1></div>
         <button class="button" type="button" aria-controls="add-booking-modal" aria-haspopup="dialog"
@@ -81,7 +81,7 @@
                     <option value="status" <?php echo $sort === 'status' ? 'selected' : ''; ?>>Status</option>
                 </select>
             </div>
-            <a class="button" href="?">Reset filters</a>
+            <button class="button" type="button" data-reset-filters>Reset filters</button>
         </form>
     </section>
     <section class="panel table-panel" id="bookings">

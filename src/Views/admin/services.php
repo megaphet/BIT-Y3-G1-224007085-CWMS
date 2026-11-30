@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard admin-page">
-    <?php require_once APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
+    <?php require_once APP_ROOT . '/src/Views/components/side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Admin workspace</span>
             <h1>Manage services</h1>

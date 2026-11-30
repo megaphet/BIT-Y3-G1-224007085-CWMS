@@ -1,6 +1,6 @@
 <?php require APP_ROOT . '/includes/header.php'; ?>
 <main class="dashboard customer-page">
-    <?php require APP_ROOT . '/src/Views/components/modern-side-nav.php'; ?>
+    <?php require APP_ROOT . '/src/Views/components/side-nav.php'; ?>
     <div class="dashboard-heading">
         <div><span class="hero-eyebrow">Customer workspace</span><h1>My vehicles</h1></div>
         <button class="button" type="button" aria-controls="add-vehicle-modal" aria-haspopup="dialog"
@@ -116,7 +116,7 @@
             <?php if ($type !== ''): ?><input type="hidden" name="type" value="<?php echo e($type); ?>"><?php endif; ?>
             <input type="hidden" name="filter_by" value="<?php echo e($filterBy); ?>">
             <input type="hidden" name="filter_value" value="<?php echo e($filterValue); ?>">
-            <a class="button" href="?">Reset filters</a>
+            <button class="button" type="button" data-reset-filters>Reset filters</button>
         </form>
     </section>
     <section class="panel table-panel">

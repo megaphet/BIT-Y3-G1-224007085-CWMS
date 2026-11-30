@@ -89,7 +89,7 @@
                     <option value="maturity_desc" <?php echo $serviceSort === 'maturity_desc' ? 'selected' : ''; ?>>When added: Newest first</option>
                 </select>
             </div>
-            <a class="button" href="?">Reset filters</a>
+            <button class="button" type="button" data-reset-filters>Reset filters</button>
         </form>
     </div>
     <?php if ($serviceSearchError !== ''): ?>

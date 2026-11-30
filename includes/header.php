@@ -15,7 +15,7 @@ $bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout
     <title><?php echo e($title); ?></title>
     <link rel="stylesheet" href="<?php echo e($basePath); ?>css/styles.css">
     <?php if ($isAdminPage || $isCustomerPage): ?>
-        <link rel="stylesheet" href="<?php echo e($basePath); ?>css/modern-side-nav.css">
+        <link rel="stylesheet" href="<?php echo e($basePath); ?>css/side-nav.css">
     <?php endif; ?>
 </head>
 <body<?php echo $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : ''; ?>>

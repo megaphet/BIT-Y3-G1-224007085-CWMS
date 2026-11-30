@@ -106,6 +106,28 @@ document.addEventListener('change', (event) => {
     }
 });
 
+document.querySelectorAll('button[data-reset-filters]').forEach((button) => {
+    button.addEventListener('click', () => {
+        const form = button.form;
+        if (!form) {
+            return;
+        }
+
+        Array.from(form.elements).forEach((control) => {
+            if (!control.name) {
+                return;
+            }
+            if (control instanceof HTMLSelectElement) {
+                control.selectedIndex = 0;
+            } else if (control.type === 'search' || control.type === 'text' || control.type === 'hidden') {
+                control.value = '';
+            }
+        });
+
+        form.requestSubmit();
+    });
+});
+
 document.querySelectorAll('form[data-live-search]').forEach((form) => {
     let debounceTimer;
     let activeRequest;
@@ -129,7 +151,12 @@ document.querySelectorAll('form[data-live-search]').forEach((form) => {
             return;
         }
         const url = new URL(form.action || window.location.href, window.location.href);
-        const parameters = new URLSearchParams(new FormData(form));
+        const parameters = new URLSearchParams();
+        Array.from(form.elements).forEach((control) => {
+            if (control.name && control.value !== '' && !control.disabled) {
+                parameters.append(control.name, control.value);
+            }
+        });
         syncOtherForms(parameters);
         url.search = parameters.toString();
         if (activeRequest) {
@@ -339,7 +366,12 @@ document.querySelectorAll('form[data-service-search]').forEach((form) => {
             } else {
                 pageUrl.searchParams.set('q', query);
             }
-            pageUrl.searchParams.set('sort', sortInput.value);
+            const defaultSort = sortInput.options[0].value;
+            if (sortInput.value === defaultSort) {
+                pageUrl.searchParams.delete('sort');
+            } else {
+                pageUrl.searchParams.set('sort', sortInput.value);
+            }
             window.history.replaceState(null, '', pageUrl);
         } catch (error) {
             if (error.name === 'AbortError') {

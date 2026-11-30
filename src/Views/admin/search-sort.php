@@ -47,5 +47,5 @@
         <input type="hidden" name="filter_by" value="<?php echo e($filterBy); ?>">
         <input type="hidden" name="filter_value" value="<?php echo e($filterValue); ?>">
     <?php endif; ?>
-    <a class="button" href="?">Reset filters</a>
+    <button class="button" type="button" data-reset-filters>Reset filters</button>
 </form>
