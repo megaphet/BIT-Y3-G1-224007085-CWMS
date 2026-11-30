@@ -18,7 +18,14 @@
             <h2 id="add-booking-modal-title">Book a service</h2>
             <?php if ($error !== '' && $showBookingModal): ?><p class="notice notice-error" role="alert"><?php echo e($error); ?></p><?php endif; ?>
             <?php if (!$vehicles || !$services): ?>
-                <p>Add a vehicle and make sure services are available before booking.</p>
+                <?php if (!$vehicles): ?>
+                    <p><?php echo $services
+                        ? 'Add a vehicle before booking a service.'
+                        : 'Add a vehicle and check back when services are available.'; ?></p>
+                    <a class="button" href="<?php echo e(app_base_path() . 'customer/vehicles.php?modal=add_vehicle'); ?>">Add vehicle</a>
+                <?php else: ?>
+                    <p>No services are currently available. Please try again later.</p>
+                <?php endif; ?>
             <?php else: ?>
                 <form method="post" action="">
                     <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">

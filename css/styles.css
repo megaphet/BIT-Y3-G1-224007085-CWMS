@@ -427,6 +427,12 @@ input {
     line-height: 1.5;
 }
 
+.booking-login-message {
+    margin-bottom: 0.75rem;
+    color: var(--color-muted);
+    font-size: 0.88rem;
+}
+
 .auth-form a {
     color: var(--color-aqua-dark);
     font-weight: 700;
@@ -687,6 +693,14 @@ th {
 .notice-error {
     color: #8a3030;
     background: #fbe8e8;
+}
+
+.email-validation-error:not([hidden]) {
+    display: block;
+    margin: 0.25rem 0 0.75rem;
+    color: #8a3030;
+    font-size: 0.875rem;
+    line-height: 1.4;
 }
 
 .section-heading {

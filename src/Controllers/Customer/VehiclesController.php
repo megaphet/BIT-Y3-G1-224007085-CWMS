@@ -27,7 +27,7 @@ final class VehiclesController extends Controller
         $phone = $lastPhone === false ? '' : (string) $lastPhone;
         $vehicleType = '';
         $error = '';
-        $showVehicleModal = false;
+        $showVehicleModal = Request::choice($_GET, 'modal', ['add_vehicle'], '') === 'add_vehicle';
         $editVehicleId = null;
         $showUpdateVehicleModal = false;
         if ($_SERVER['REQUEST_METHOD'] === 'POST') {

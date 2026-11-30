@@ -34,6 +34,10 @@
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                 <input type="hidden" name="source" value="home-modal">
                 <input type="hidden" name="booking_service_id" value="<?php echo e($bookingServiceId ?? ''); ?>">
+                <p class="booking-login-message" data-booking-login-message
+                    <?php echo $bookingServiceId !== null ? '' : 'hidden'; ?>>
+                    You will need to log into your account to book a service.
+                </p>
                 <label for="modal-username">Username or email</label>
                 <input id="modal-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="254" required>
                 <label for="modal-password">Password</label>

@@ -7,6 +7,43 @@ if (header) {
     window.addEventListener('resize', updateHeaderHeight);
 }
 
+document.querySelectorAll('input[type="email"]').forEach((input, index) => {
+    const error = document.createElement('span');
+    error.id = `${input.id || `email-${index + 1}`}-validation-error`;
+    error.className = 'email-validation-error';
+    error.setAttribute('aria-live', 'polite');
+    error.hidden = true;
+    input.insertAdjacentElement('afterend', error);
+
+    const updateEmailError = () => {
+        const invalidFormat = input.value !== '' && input.validity.typeMismatch;
+        error.hidden = !invalidFormat;
+        error.textContent = invalidFormat ? 'Enter a valid email address.' : '';
+
+        const describedBy = new Set((input.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean));
+        if (invalidFormat) {
+            input.setAttribute('aria-invalid', 'true');
+            describedBy.add(error.id);
+        } else {
+            input.removeAttribute('aria-invalid');
+            describedBy.delete(error.id);
+        }
+
+        if (describedBy.size > 0) {
+            input.setAttribute('aria-describedby', Array.from(describedBy).join(' '));
+        } else {
+            input.removeAttribute('aria-describedby');
+        }
+    };
+
+    input.addEventListener('blur', updateEmailError);
+    input.addEventListener('input', () => {
+        if (!error.hidden) {
+            updateEmailError();
+        }
+    });
+});
+
 const toastRegion = document.querySelector('[data-toast-region]');
 if (toastRegion) {
     document.querySelectorAll('.notice').forEach((notice) => {
@@ -544,8 +581,13 @@ if (authModal) {
         if (openButton) {
             event.preventDefault();
             const bookingServiceField = loginForm.querySelector('[name="booking_service_id"]');
-            if (bookingServiceField && openButton.dataset.bookingServiceId) {
-                bookingServiceField.value = openButton.dataset.bookingServiceId;
+            const bookingServiceId = openButton.dataset.bookingServiceId || '';
+            if (bookingServiceField) {
+                bookingServiceField.value = bookingServiceId;
+            }
+            const bookingLoginMessage = loginForm.querySelector('[data-booking-login-message]');
+            if (bookingLoginMessage) {
+                bookingLoginMessage.hidden = bookingServiceId === '';
             }
             openAuthModal();
         }
