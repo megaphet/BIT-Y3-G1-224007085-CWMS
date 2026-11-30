@@ -21,14 +21,15 @@ $bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout
 <body<?php echo $bodyClass !== '' ? ' class="' . e($bodyClass) . '"' : ''; ?>>
     <header>
         <div class="logo">
+            <img class="logo-icon" src="<?php echo e($basePath); ?>src/Views/favicon/icon.svg" alt="CWMS">
             <h1><a href="<?php echo e($basePath); ?>">Car Wash Management System</a></h1>
         </div>
         <nav>
             <ul>
-                <li><a href="<?php echo e($basePath); ?>">Home</a></li>
-                <li><a href="<?php echo e($basePath); ?>#services">Services</a></li>
+                <li><a class="nav-button" href="<?php echo e($basePath); ?>">Home</a></li>
+                <li><a class="nav-button" href="<?php echo e($basePath); ?>#services">Services</a></li>
                 <?php if (isset($_SESSION['user_id'])): ?>
-                    <li><a href="<?php echo e(dashboard_url()); ?>">Dashboard</a></li>
+                    <li><a class="nav-button" href="<?php echo e(dashboard_url()); ?>">Dashboard</a></li>
                     <li>
                         <form class="nav-form" action="<?php echo e($basePath); ?>auth/logout.php" method="post">
                             <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
@@ -36,7 +37,7 @@ $bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout
                         </form>
                     </li>
                 <?php else: ?>
-                    <li><a href="<?php echo e($basePath); ?>?auth=login#auth-modal" data-open-auth>Account</a></li>
+                    <li><a class="nav-button" href="<?php echo e($basePath); ?>?auth=login#auth-modal" data-open-auth>Account</a></li>
                 <?php endif; ?>
             </ul>
         </nav>

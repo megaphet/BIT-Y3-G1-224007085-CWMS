@@ -46,7 +46,7 @@
 | `/api/services.php?q=term&sort=price_asc` | Public | JSON service search; `sort` accepts `price_asc`, `price_desc`, `maturity_asc`, or `maturity_desc`; `q` may be empty |
 | `/auth/register.php` | Public | Customer registration |
 | `/auth/login.php` | Public | Sign in |
-| `/auth/logout.php` | Signed in | Sign out |
+| `/auth/logout.php` | Signed in | LogOut |
 | `/customer/dashboard.php` | Customer | Customer dashboard |
 | `/customer/account.php` | Customer | Account details and password |
 | `/customer/vehicles.php` | Customer | Add, view, search, update, and delete customer vehicles |
