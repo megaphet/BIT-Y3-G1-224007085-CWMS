@@ -13,6 +13,7 @@ $bodyClass = $isAdminPage ? 'admin-layout' : ($isCustomerPage ? 'customer-layout
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo e($title); ?></title>
+    <link rel="icon" type="image/svg+xml" href="<?php echo e($basePath); ?>src/Views/favicon/icon.svg">
     <link rel="stylesheet" href="<?php echo e($basePath); ?>css/styles.css">
     <?php if ($isAdminPage || $isCustomerPage): ?>
         <link rel="stylesheet" href="<?php echo e($basePath); ?>css/side-nav.css">
