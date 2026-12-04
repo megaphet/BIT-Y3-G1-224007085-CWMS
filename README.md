@@ -1,6 +1,6 @@
-## Demo
+## Demo Video
 
-<video src="artifacts/demo/cwms-demo.mp4">
+|<video src="artifacts/demo/cwms-demo.mp4">|
 
 ## Requirements
 
