@@ -1,4 +1,4 @@
-## Watch Demo video [![Watch the demo](./artifacts/demo/demo-thumbnail.png)](https://drive.google.com/file/d/1yyrX4pSszyM-KUszYaZogoJD3XiVTofQ/view?usp=sharing)
+## Watch Demo video [![Watch the demo](./artifacts/demo/demo-thumbnail.png)](https://drive.google.com/file/d/1hcI3mmaGPncqUBADSYig4UCjxHrW9vfS/view?usp=sharing)
 
 [Demo video](./artifacts/demo/cwms-demo.mp4)# Car Wash Management System
 
