@@ -1,6 +1,6 @@
 ## Demo
 
-[Watch the system demo video](./artifacts/demo/cwms-demo.mp4)# Car Wash Management System
+<video src="artifacts/demo/cwms-demo.mp4">
 
 ## Requirements
 
