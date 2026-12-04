@@ -193,7 +193,6 @@ body.modern-side-nav-open {
 
     .modern-side-nav {
         width: min(86vw, var(--modern-side-nav-width));
-        border-radius: 0 0 14px 0;
         box-shadow: 8px 0 28px rgb(15 34 47 / 14%);
         transform: translateX(-100%);
         visibility: hidden;
