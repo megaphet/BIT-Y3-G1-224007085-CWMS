@@ -29,6 +29,17 @@
 - Prices are displayed in Rwandan francs (RWF).
 - Passwords use PHP's password hashing API. Forms use CSRF tokens, database access uses native prepared statements with multi-statements disabled, output is escaped, and dashboards enforce the user's stored role.
 
+## Interface gallery
+
+The screenshots show the public pages at desktop, tablet, and phone sizes. Phone images are cropped copies so browser chrome and local network addresses are not included.
+
+| Page | Desktop | Tablet | Phone |
+|---|---|---|---|
+| Home | <img src="./artifacts/responsive-ui/a-pc-home.png" alt="Home page on desktop" width="420"> | <img src="./artifacts/responsive-ui/a-tab-home.png" alt="Home page on tablet" width="250"> | <img src="./artifacts/responsive-ui/public/home-mobile.png" alt="Home page on phone" width="180"> |
+| Services | <img src="./artifacts/responsive-ui/b-pc-services.png" alt="Service catalogue on desktop" width="420"> | — | <img src="./artifacts/responsive-ui/public/services-mobile.png" alt="Service catalogue on phone" width="180"> |
+| Sign in | <img src="./artifacts/responsive-ui/c-pc-login.png" alt="Sign-in form on desktop" width="420"> | — | <img src="./artifacts/responsive-ui/public/login-mobile.png" alt="Sign-in form on phone" width="180"> |
+| Register | <img src="./artifacts/responsive-ui/d-pc-register.png" alt="Registration form on desktop" width="420"> | — | <img src="./artifacts/responsive-ui/public/register-mobile.png" alt="Registration form on phone" width="180"> |
+
 ## Application structure
 
 - `src/Controllers` handles each page's request flow and coordinates model calls.
