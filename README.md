@@ -1,4 +1,6 @@
-# Car Wash Management System
+## Demo
+
+[Watch the system demo video](./artifacts/demo/cwms-demo.mp4)# Car Wash Management System
 
 ## Requirements
 
