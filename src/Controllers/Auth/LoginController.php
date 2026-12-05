@@ -56,6 +56,10 @@ final class LoginController extends Controller
 
         if ($error !== '' && input_string($_POST, 'source') === 'home-modal') {
             set_flash($error, 'error');
+            $_SESSION['flash']['old_input'] = [
+                'username' => $username,
+                'password' => $password,
+            ];
             $serviceQuery = $bookingServiceId !== false ? '&service_id=' . $bookingServiceId : '';
             redirect(app_base_path() . '?auth=login' . $serviceQuery . '#auth-modal');
         }

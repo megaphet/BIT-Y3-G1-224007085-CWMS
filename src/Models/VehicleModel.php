@@ -122,6 +122,46 @@ final class VehicleModel
         return $statement->rowCount();
     }
 
+    public function deleteForAdmin(int $vehicleId): int
+    {
+        $statement = Database::connection()->prepare(
+            'DELETE FROM vehicles
+             WHERE vehicle_id = :vehicle_id
+               AND NOT EXISTS (
+                   SELECT 1
+                   FROM bookings
+                   WHERE bookings.vehicle_id = vehicles.vehicle_id
+                     AND bookings.status NOT IN (\'completed\', \'cancelled\')
+               )'
+        );
+        $statement->execute(['vehicle_id' => $vehicleId]);
+
+        return $statement->rowCount();
+    }
+
+    public function existsForAdmin(int $vehicleId): bool
+    {
+        $statement = Database::connection()->prepare(
+            'SELECT 1 FROM vehicles WHERE vehicle_id = :vehicle_id'
+        );
+        $statement->execute(['vehicle_id' => $vehicleId]);
+
+        return $statement->fetchColumn() !== false;
+    }
+
+    public function activeBookingCount(int $vehicleId): int
+    {
+        $statement = Database::connection()->prepare(
+            'SELECT COUNT(*)
+             FROM bookings
+             WHERE vehicle_id = :vehicle_id
+               AND status NOT IN (\'completed\', \'cancelled\')'
+        );
+        $statement->execute(['vehicle_id' => $vehicleId]);
+
+        return (int) $statement->fetchColumn();
+    }
+
     public function forCustomer(
         int $userId,
         string $type,

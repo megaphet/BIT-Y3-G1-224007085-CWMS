@@ -2,7 +2,7 @@
 
 ## Demo
 
-[![Watch the demo](./artifacts/demo/demo-thumbnail.png)](https://drive.google.com/file/d/1hcI3mmaGPncqUBADSYig4UCjxHrW9vfS/view?usp=sharing)
+[![Watch the demo](./artifacts/demo/demo-thumbnail.png)](https://drive.google.com/file/d/1yyrX4pSszyM-KUszYaZogoJD3XiVTofQ/view?usp=sharing)
 
 [Watch the system demo video](./artifacts/demo/cwms-demo.mp4)
 
@@ -30,7 +30,7 @@
 
 - Customers can securely register/sign in, manage account details and passwords, perform full vehicle CRUD (add, view, update, delete), request bookings for available services, filter booking history by status, and cancel pending bookings.
 - The public service catalogue supports debounced live search and price sorting through a JSON API, with server-rendered results as a no-JavaScript fallback.
-- Admins can create, edit, and delete services; create, update, search, sort, and delete bookings; manage customer accounts; and search registered vehicles. Customer accounts with vehicles or bookings cannot be deleted.
+- Admins can create, edit, and delete services; create, update, search, sort, and delete bookings; manage customer accounts; and search and delete registered vehicles. Vehicles can be deleted only when they have no bookings or all their bookings are canceled or completed; other bookings must be canceled or completed first. Deleting a vehicle also deletes its completed or canceled bookings. Customer accounts with vehicles or bookings cannot be deleted.
 - New passwords must contain at least 8 characters, an uppercase letter, a number, and a symbol. Account and business text fields require at least 3 characters and are validated on both the client and server; search fields accept 1-254 characters, and the service search accepts 1-100 characters.
 - Prices are displayed in Rwandan francs (RWF).
 - Passwords use PHP's password hashing API. Forms use CSRF tokens, database access uses native prepared statements with multi-statements disabled, output is escaped, and dashboards enforce the user's stored role.
@@ -72,7 +72,7 @@ The screenshots show the public pages at desktop, tablet, and phone sizes. Phone
 | `/admin/services.php` | Admin | Create, update, search, and delete services |
 | `/admin/bookings.php` | Admin | Create, update, search, and delete bookings |
 | `/admin/customers.php` | Admin | Create, update, search, and delete customer accounts |
-| `/admin/vehicles.php` | Admin | Search registered vehicles |
+| `/admin/vehicles.php` | Admin | Search and conditionally delete registered vehicles |
 
 ## Test plan and evidence
 

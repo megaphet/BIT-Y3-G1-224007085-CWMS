@@ -62,6 +62,12 @@ final class RegisterController extends Controller
 
         if ($error !== '' && input_string($_POST, 'source') === 'home-modal') {
             set_flash($error, 'error');
+            $_SESSION['flash']['old_input'] = [
+                'username' => $username,
+                'email' => $email,
+                'password' => $password,
+                'confirm_password' => $confirmation,
+            ];
             http_response_code(303);
             redirect(app_base_path() . '?auth=register#auth-modal');
         }

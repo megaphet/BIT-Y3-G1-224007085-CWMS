@@ -28,6 +28,7 @@ Run these scenarios against a disposable local database with the project schema 
 | T22 | Sort homepage services by duration | Select shortest-first and longest-first duration sorting. | Results reorder by duration ascending and descending, respectively. | Pass — local browser/API check |
 | T23 | Exercise full vehicle CRUD | As a customer, add a vehicle, update its details, view it in the list, then delete it after removing its bookings. | Add/update/read/delete all succeed for the customer's own vehicle; invalid data and duplicate plates are rejected. | Pass — local browser check |
 | T24 | Exercise customer account CRUD | As admin, create a customer account, update its username/email/password, read the updated account, then delete it. | Each operation succeeds; the password remains hashed; the account is removed. | Pass — isolated HTTP test |
+| T25 | Conditionally delete an admin vehicle | As admin, attempt deletion for a vehicle with no bookings, one with only canceled/completed bookings, and one with a pending or confirmed booking. | The first two vehicles and their booking records are deleted; the active-booking vehicle remains and the page explains the restriction after the deletion attempt. | Not run |
 
 ## Evidence notes
 

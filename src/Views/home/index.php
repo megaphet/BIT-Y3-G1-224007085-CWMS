@@ -39,9 +39,9 @@
                     You will need to log into your account to book a service.
                 </p>
                 <label for="modal-username">Username or email</label>
-                <input id="modal-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="254" required>
+                <input id="modal-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="254" value="<?php echo e($authFlash['old_input']['username'] ?? ''); ?>" required>
                 <label for="modal-password">Password</label>
-                <input id="modal-password" name="password" type="password" autocomplete="current-password" minlength="3" required>
+                <input id="modal-password" name="password" type="password" autocomplete="current-password" minlength="3" value="<?php echo e($authFlash['old_input']['password'] ?? ''); ?>" required>
                 <button class="button modal-button" type="submit">Sign in</button>
                 <p>Don't have an account?</p>
                 <button class="modal-link" type="button" data-show-auth="register">Create a customer account</button>
@@ -53,13 +53,13 @@
                 <input type="hidden" name="csrf_token" value="<?php echo e(csrf_token()); ?>">
                 <input type="hidden" name="source" value="home-modal">
                 <label for="modal-new-username">Username</label>
-                <input id="modal-new-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="50" required>
+                <input id="modal-new-username" name="username" type="text" autocomplete="username" minlength="3" maxlength="50" value="<?php echo e($authFlash['old_input']['username'] ?? ''); ?>" required>
                 <label for="modal-email">Email</label>
-                <input id="modal-email" name="email" type="email" autocomplete="email" minlength="3" maxlength="254" required>
+                <input id="modal-email" name="email" type="email" autocomplete="email" minlength="3" maxlength="254" value="<?php echo e($authFlash['old_input']['email'] ?? ''); ?>" required>
                 <label for="modal-new-password">Password</label>
-                <input id="modal-new-password" name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{8,}" title="Use at least 8 characters, including an uppercase letter, a number, and a symbol." required>
+                <input id="modal-new-password" name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s]).{8,}" title="Use at least 8 characters, including an uppercase letter, a number, and a symbol." value="<?php echo e($authFlash['old_input']['password'] ?? ''); ?>" required>
                 <label for="modal-confirm-password">Confirm password</label>
-                <input id="modal-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" required>
+                <input id="modal-confirm-password" name="confirm_password" type="password" autocomplete="new-password" minlength="8" value="<?php echo e($authFlash['old_input']['confirm_password'] ?? ''); ?>" required>
                 <button class="button modal-button" type="submit">Create account</button>
                 <p>Already have an account?</p>
                 <button class="modal-link" type="button" data-show-auth="login">Sign in</button>
